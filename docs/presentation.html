@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SmartPrice | Защита проекта</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0d1526;color:#f2f6ff;font:clamp(18px,2vw,36px)/1.44 "Segoe UI",sans-serif}
+section{display:none;min-height:100vh;padding:6vh 6vw 11vh;align-content:center;gap:2vh}
+.active{display:grid}h1,h2,p{margin:0}h1{font-size:7.5vw;letter-spacing:-.05em}h2{font-size:3.6vw;line-height:1.14}
+p{color:#c7d5f2;max-width:57ch}b,strong{color:#66ead0}strong{font-size:6vw;letter-spacing:-.035em}
+figure{display:grid;grid-template-columns:58% 1fr;align-items:center;margin:2vh 0;gap:4vw}
+img{width:100%;max-height:62vh;object-fit:contain}table{border-collapse:collapse;width:100%;margin:3vh 0}td,th{border-bottom:1px solid #394760;text-align:left;padding:1.6vh .7vw}th{color:#66ead0}
+.num td:not(:first-child),.num th:not(:first-child){text-align:right}
+nav{position:fixed;bottom:3vh;right:5vw;display:flex;align-items:center;gap:1.6vw;font-size:18px}
+button{font:inherit;font-size:24px;background:none;border:1px solid #526888;border-radius:9px;color:white;cursor:pointer;padding:4px 18px}button:hover{background:#26489c}
+@media(max-width:800px){figure{grid-template-columns:1fr}h2{font-size:6vw}table{font-size:3vw}}
+@media print{@page{size:landscape;margin:0}section{display:grid;break-after:page}nav{display:none}body{print-color-adjust:exact}}
+</style>
+<section class="active"><h1>SmartPrice</h1><p>Настольный агрегатор цен на технику в Казахстане</p><p><b>Учебный проект на Python и PostgreSQL</b></p></section>
+<section><h2>Как выбрать магазин при заданном бюджете?</h2><figure><img src="catalog.png" alt="Поиск Demo в каталоге"><p>Покупатель ищет смартфон до <b>150 000 ₸</b>. Каталог учитывает цену в выбранном магазине. Для поиска доступны русские и казахские подписи фильтров.</p></figure></section>
+<section><h2>Кто работает с приложением?</h2><table><tr><th>Роль</th><th>Доступные действия</th></tr><tr><td>Гость</td><td>Ищет технику и сравнивает предложения.</td></tr><tr><td>Покупатель</td><td>Сохраняет товары, задаёт целевую цену и пишет отзывы.</td></tr><tr><td>Администратор</td><td>Обновляет каталог, назначает роли и выгружает отчёты.</td></tr></table><p>Сервисы проверяют права на операции управления.</p></section>
+<section><h2>Как цена попадает в каталог?</h2><figure><img src="sync.png" alt="Импорт в панели управления"><p>Приложение читает CSV и JSON или загружает страницу магазина через httpx. Рабочий поток Qt проверяет ссылки и передаёт результаты в журнал.</p></figure></section>
+<section><h2>Что хранит PostgreSQL?</h2><table><tr><th>Таблица</th><th>Что представляет одна запись</th></tr><tr><td>products</td><td>Модель товара в конкретной комплектации</td></tr><tr><td>product_specs</td><td>Характеристика модели и её значение</td></tr><tr><td>prices</td><td>Цена товара в одном магазине</td></tr><tr><td>price_history</td><td>Наблюдение с датой и временем</td></tr><tr><td>price_alerts</td><td>Целевая цена покупателя для товара</td></tr></table><p>SQLAlchemy связывает объекты Python с таблицами базы.</p></section>
+<section><h2>Как проверить внешние данные?</h2><strong>5 из 5 страниц</strong><p>При проверке 24 декабря 2026 года SmartPrice прочитал цены из разметки JSON-LD пяти карточек Samsung Galaxy на сайте Technodom.</p><p>Копия этих записей позволяет повторить импорт без сети. Цены в магазине могут измениться.</p><a style="color:#66ead0" href="../demo/03_technodom.csv">Снимок цен и ссылки на товары</a></section>
+<section><h2>Что даёт доплата в 20 000 ₸?</h2><figure><img src="compare.png" alt="Сравнение двух учебных моделей"><p>До скидки Demo One стоит 149 990 ₸, а Demo Plus стоит 169 990 ₸. У второй модели <b>256 ГБ вместо 128 ГБ</b> и экран 120 Гц. Обе модели учебные.</p></figure></section>
+<section><h2>Как оценить цену по истории?</h2><figure><img src="graph.png" alt="Семь дней учебных наблюдений"><p>Для каждого дня программа выбирает минимальную цену. Затем сравнивает текущую цену со средним этих минимумов. Дни без наблюдений в расчёт не входят.</p></figure></section>
+<section><h2>Когда приходит уведомление?</h2><table class="num"><tr><th>Смартфон Demo One</th><th>До скидки</th><th>После скидки</th></tr><tr><td>Demo Market</td><td>149 990 ₸</td><td><b>129 990 ₸</b></td></tr><tr><td>Demo Shop</td><td>154 990 ₸</td><td>154 990 ₸</td></tr><tr><td>Цель покупателя</td><td>140 000 ₸</td><td>140 000 ₸</td></tr></table><p>После второго импорта минимальная цена на 10 010 ₸ ниже цели. Покупатель видит уведомление в приложении.</p></section>
+<section><h2>Результаты проверки</h2><p>Временная база PostgreSQL позволила проверить права доступа, сравнение характеристик и срабатывание подписки без изменения основного каталога.</p><p>В учебном примере покупатель сэкономил бы <b>20 000 ₸</b> относительно исходной цены Demo Market. Администратор может выгрузить результат в Excel.</p><p>Приложение моделирует оформление заказа. Реальные платежи и доставку оно не проводит.</p></section>
+<nav><button aria-label="Назад" onclick="show(i-1)">←</button><span></span><button aria-label="Вперёд" onclick="show(i+1)">→</button></nav>
+<script>
+const pages=Array.from(document.querySelectorAll('section'));let i=0;
+function show(n){i=Math.min(pages.length-1,Math.max(0,n));pages.forEach((p,k)=>p.classList.toggle('active',k===i));document.querySelector('span').textContent=(i+1)+' / '+pages.length;window.scrollTo(0,0)}
+document.addEventListener('keydown',e=>{if(['ArrowRight','PageDown',' ','ArrowLeft','PageUp','Home','End'].includes(e.key)){e.preventDefault();show(e.key==='Home'?0:e.key==='End'?pages.length-1:i+(['ArrowRight','PageDown',' '].includes(e.key)?1:-1))}});show(0)
+</script></html>
